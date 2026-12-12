@@ -56,7 +56,10 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
     """Gọi một API rẻ (liệt kê model) để xác nhận key dùng được. Không tốn token."""
     import httpx
 
-    key = cfg.api_key(provider)
+    if provider == "openai" and "deepseek.com" in cfg.llm_base_url:
+        key = cfg.llm_api_key()
+    else:
+        key = cfg.api_key(provider)
     requests = {
         "openai": (
             (

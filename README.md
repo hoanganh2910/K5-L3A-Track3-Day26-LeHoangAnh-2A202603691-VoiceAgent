@@ -9,6 +9,10 @@ Track 3A / 3B · Voice model & agent
 | Deadline | **23h59 ngày làm lab (GMT+7)**, coach có thể gia hạn tối đa 48 giờ |
 | Nộp bài | **Mỗi cá nhân** tự nộp link repo lên LMS, kể cả khi làm nhóm |
 
+Bài làm cá nhân: **Lê Hoàng Anh — 2A202603691 — L3A**. Domain là nội quy và dịch vụ
+Ký túc xá Sen Vàng (`knowledge/faq.md`, trợ lý Sen Vàng). Bộ câu đánh giá nằm ở
+`eval/questions.json`.
+
 Tài liệu: [Checkpoints](CHECKPOINTS.md) · [Hướng dẫn nộp](SUBMISSION.md) ·
 [Tiêu chí chấm](RUBRIC.md) · [Quy định](RULES.md) · [Thông tin nhóm](TEAM.md)
 

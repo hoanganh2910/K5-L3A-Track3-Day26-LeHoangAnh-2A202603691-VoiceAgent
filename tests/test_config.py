@@ -69,6 +69,22 @@ def test_interruptions_flag(base_env, raw, expected):
     assert load_config({**base_env, "ALLOW_INTERRUPTIONS": raw}).allow_interruptions is expected
 
 
+def test_deepseek_llm_uses_its_own_key_and_still_needs_speech_key(base_env):
+    env = {
+        **base_env,
+        "OPENAI_API_KEY": "sk-replace_me",
+        "DEEPSEEK_API_KEY": "sk-test-deepseek-key-not-real",
+        "LLM_BASE_URL": "https://api.deepseek.com",
+        "LLM_MODEL": "deepseek-chat",
+    }
+    cfg = load_config(env)
+    assert cfg.model_for("llm") == "deepseek-chat"
+    assert cfg.llm_api_key() == env["DEEPSEEK_API_KEY"]
+    assert env["DEEPSEEK_API_KEY"] not in str(cfg.summary())
+    with pytest.raises(ConfigError, match="STT/TTS"):
+        cfg.validate()
+
+
 def test_summary_never_leaks_api_key(base_env):
     cfg = load_config(base_env)
     rendered = repr(cfg) + str(cfg.summary())

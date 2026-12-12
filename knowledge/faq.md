@@ -1,34 +1,57 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Nội quy và dịch vụ Ký túc xá Sen Vàng
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Tài liệu này là nguồn sự thật duy nhất của trợ lý ký túc xá. Mỗi mục là một câu hỏi sinh viên hay nói, kèm câu trả lời ngắn để đọc thành tiếng.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Cổng ký túc xá Sen Vàng đóng lúc mấy giờ?
+Cổng chính đóng lúc mười giờ tối mỗi ngày và mở lại lúc năm giờ sáng. Sinh viên về sau giờ đóng cổng quẹt thẻ tại cửa phụ và ghi sổ trực ban đêm.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Khách ở lại qua đêm trong ký túc xá được không?
+Không được để khách ngủ lại. Khách chỉ vào thăm từ tám giờ sáng đến tám giờ tối, ngồi ở sảnh tầng một và phải đăng ký tại lễ tân.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Máy giặt sấy đặt ở tầng nào?
+Máy giặt và máy sấy đặt ở tầng trệt, cuối hành lang gần cầu thang B. Mỗi lượt giặt mất bốn mươi phút, phí năm nghìn đồng, thanh toán bằng thẻ sinh viên.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Điều hòa trong phòng hỏng thì báo cho ai?
+Báo lễ tân tầng một hoặc gửi phiếu trên nhóm Zalo Sen Vàng. Kỹ thuật xử lý trong một ngày làm việc. Trong lúc chờ, mượn quạt tại kho tầng trệt.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Làm mất chìa khóa phòng thì sao?
+Báo lễ tân ngay để khóa cửa cũ. Phí làm chìa mới là năm mươi nghìn đồng, nhận sau một ngày làm việc. Không được tự thay ổ khóa.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Tiền điện nước phòng tính như thế nào?
+Điện tính một nghìn năm trăm đồng một số. Nước tính tám nghìn đồng một khối. Lễ tân chốt số vào ngày cuối tháng và trừ vào ví thẻ sinh viên.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Đăng ký chỗ gửi xe máy ở đâu?
+Đăng ký tại lễ tân, mang cà vẹt xe và thẻ sinh viên. Phí gửi xe là ba mươi nghìn đồng mỗi tháng. Xe để đúng vạch sơn ở hầm B1.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Giờ yên tĩnh trong ký túc xá bắt đầu khi nào?
+Giờ yên tĩnh bắt đầu từ mười giờ tối đến sáu giờ sáng. Trong khung giờ này không bật nhạc loa ngoài và không họp nhóm trong phòng.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Nuôi thú cưng trong phòng ký túc xá được không?
+Không được nuôi thú cưng trong phòng, kể cả cá cảnh. Nếu phát hiện, sinh viên phải chuyển thú cưng ra ngoài trong hai mươi bốn giờ.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Kết nối wifi ký túc xá Sen Vàng như thế nào?
+Kết nối mạng Sen Vang Student và đăng nhập bằng tài khoản sinh viên. Khách dùng mạng Sen Vang Guest, không cần mật khẩu, mỗi lượt tối đa hai giờ.
+
+## Muốn chuyển phòng ký túc xá thì làm gì?
+Muốn chuyển sang phòng khác thì nộp đơn tại lễ tân trước ngày mười mỗi tháng. Chỉ chuyển khi còn chỗ trống cùng loại phòng và không còn nợ điện nước.
+
+## Bếp chung ký túc xá mở đến mấy giờ?
+Bếp chung ở tầng một mở từ sáu giờ sáng đến chín giờ tối. Dùng xong phải rửa dụng cụ và không để đồ ăn qua đêm trong tủ lạnh chung.
+
+## Kiểm tra phòng khi trả phòng cuối kỳ ra sao?
+Trả phòng trước mười bảy giờ ngày cuối hạn hợp đồng. Lễ tân kiểm tra tường, điều hòa và chìa khóa. Hỏng hoặc thiếu đồ thì trừ vào tiền cọc hai triệu đồng.
+
+## Đồ thất lạc trong ký túc xá nộp ở đâu?
+Đồ nhặt được nộp lễ tân tầng một và ghi sổ đồ thất lạc. Chủ sở hữu nhận lại trong ba mươi ngày, mang thẻ sinh viên. Quá hạn, đồ được chuyển cho quỹ nhà.
+
+## Ban đêm có nhân viên an ninh trực không?
+Có. Nhân viên an ninh trực từ mười giờ tối đến sáu giờ sáng tại sảnh tầng một. Khi cần, gọi số nội bộ một không không hoặc bấm chuông đỏ ở mỗi tầng.
+
+## Phí phòng ở ghép ký túc xá là bao nhiêu?
+Phòng ở ghép bốn người thu chín trăm nghìn đồng mỗi người mỗi tháng, đã gồm giường và tủ. Tiền phòng đóng trước ngày mùng năm. Chưa gồm điện nước.
+
+## Khám sức khỏe đầu năm cho sinh viên nội trú ở đâu?
+Sinh viên nội trú khám sức khỏe đầu năm tại phòng y tế tầng trệt, trong hai tuần đầu tháng chín. Mang thẻ sinh viên. Vắng mặt thì đăng ký buổi bù với lễ tân.
+
+## Phụ huynh đến thăm ký túc xá giờ nào?
+Bố mẹ và phụ huynh đến thăm từ tám giờ sáng đến tám giờ tối, đăng ký tại lễ tân. Không vào khu phòng ngủ sau tám giờ tối. Có thể ngồi phòng tiếp khách tầng một.

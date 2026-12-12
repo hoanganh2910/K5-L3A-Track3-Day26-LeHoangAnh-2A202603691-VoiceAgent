@@ -85,6 +85,14 @@ class AgentConfig:
     def api_key(self, provider: str) -> str:
         return self.api_keys.get(provider, "")
 
+    def llm_api_key(self) -> str:
+        """Key cho LLM. Endpoint DeepSeek ưu tiên DEEPSEEK_API_KEY."""
+        openai_key = self.api_key("openai")
+        deepseek_key = self.api_key("deepseek")
+        if "deepseek.com" in self.llm_base_url and deepseek_key.strip() not in PLACEHOLDER_KEYS:
+            return deepseek_key
+        return openai_key
+
     def validate(self) -> None:
         """Ném ConfigError nếu cấu hình sai. Gom hết lỗi vào một thông báo."""
         errors: list[str] = []
@@ -106,10 +114,23 @@ class AgentConfig:
         if self.tts_provider == "cartesia" and not _looks_like_uuid(self.tts_voice):
             errors.append("TTS_VOICE với cartesia phải là voice id dạng UUID")
 
+        uses_deepseek = (
+            self.llm_provider == "openai" and "deepseek.com" in self.llm_base_url
+        )
         for provider in sorted(self.required_providers()):
             env_name = API_KEY_ENV.get(provider)
-            if env_name and self.api_key(provider).strip() in PLACEHOLDER_KEYS:
-                errors.append(f"Thiếu {env_name} (provider '{provider}' đang được dùng)")
+            if not env_name or self.api_key(provider).strip() not in PLACEHOLDER_KEYS:
+                continue
+            if provider == "openai" and uses_deepseek:
+                if self.llm_api_key().strip() in PLACEHOLDER_KEYS:
+                    errors.append("Thiếu DEEPSEEK_API_KEY (LLM_BASE_URL đang trỏ DeepSeek)")
+                if self.stt_provider == "openai" or self.tts_provider == "openai":
+                    errors.append(
+                        "Thiếu OPENAI_API_KEY cho STT/TTS. "
+                        "DeepSeek chỉ dùng cho LLM, không nghe và không nói."
+                    )
+                continue
+            errors.append(f"Thiếu {env_name} (provider '{provider}' đang được dùng)")
 
         if errors:
             raise ConfigError("Cấu hình không hợp lệ:\n  - " + "\n  - ".join(errors))
@@ -174,7 +195,10 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),
         vad_confidence=_parse(errors, "VAD_CONFIDENCE", get("VAD_CONFIDENCE", "0.7"), float),
         allow_interruptions=_parse_bool(errors, "ALLOW_INTERRUPTIONS", get("ALLOW_INTERRUPTIONS")),
-        api_keys={p: get(name) for p, name in API_KEY_ENV.items()},
+        api_keys={
+            **{p: get(name) for p, name in API_KEY_ENV.items()},
+            "deepseek": get("DEEPSEEK_API_KEY"),
+        },
     )
     if errors:
         raise ConfigError("Cấu hình không hợp lệ:\n  - " + "\n  - ".join(errors))
